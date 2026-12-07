@@ -2,7 +2,7 @@
 
 ## Apresentação
 
-**Produto:** jogo de combate de robôs por turnos, escrito inteiramente em Assembly MIPS para o MARS 4.5.
+Jogo de combate de robôs por turnos, escrito inteiramente em Assembly MIPS para o MARS 4.5.
 
 **Integrante:** Daniel Cordazzo Correa.
 
