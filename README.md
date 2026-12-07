@@ -59,19 +59,17 @@ Em [`src/arena.asm`](src/arena.asm), `.data` contém atributos dos dois robôs e
 
 Abra `src/arena.asm` no MARS com as configurações de **Como executar**, conecte o Bitmap Display e o Keyboard and Display MMIO Simulator e deixe **Program Arguments** vazio. Depois de clicar em **Assemble** e **Run/Go**, mantenha o foco no teclado do MMIO. Para cada cenário, reinicie o programa com **Run > Reset**.
 
-| Cenário | Ações no teclado MMIO | O que conferir |
-| --- | --- | --- |
-| Abertura e menus | Pressione `1` para PvP local. | O Bitmap Display desenha o tabuleiro e o **Run I/O** mostra o estado dos robôs e as opções do turno. |
-| Ataque e barra | Pressione `1` para atacar, `1` para mirar no núcleo e **Espaço** quando o cursor passar perto do centro. | A barra se anima no Bitmap Display; o ataque é registrado e o turno passa ao robô 2. O dano aparece no estado do alvo após a reação dele. |
-| Defesa | Após um ataque que acertou, pressione `4` no turno do robô 2 e **Espaço** para parar a barra de defesa perto da marca do ataque. | O **Run I/O** informa o bloqueio e o dano recebido; o núcleo do robô 2 diminui conforme a precisão da defesa. |
-| Entrada inválida | Em um menu, pressione uma tecla que não seja uma opção exibida. | O jogo continua aguardando uma opção válida, sem trocar de turno. |
-| Partida contra IA | Reinicie, pressione `2`, escolha uma dificuldade de `1` a `3` e realize um ataque. | O tabuleiro e o **Run I/O** mostram a reação da IA e o próximo turno. |
+| Caso | Entradas ou ações no teclado MMIO | Resultado esperado | Resultado observado |
+| --- | --- | --- | --- |
+| Funcionamento normal | Pressione `1` para PvP local; no turno, pressione `1` para atacar, `1` para mirar no núcleo e **Espaço** quando a barra passar perto do centro. | O Bitmap Display mostra a barra em movimento; um acerto registra o ataque e passa o turno ao robô 2. | A preencher com o resultado visto na execução visual. |
+| Entrada inválida | No menu de ações, pressione uma tecla que não seja uma das opções exibidas. | O jogo mantém o mesmo turno e aguarda uma tecla válida. | A preencher com o resultado visto na execução visual. |
+| Situação limite | Inicie um ataque e não pressione **Espaço** até a barra chegar ao fim. | O ataque erra, não gera dano pendente e o jogo continua. | A preencher com o resultado visto na execução visual. |
 
-O resultado numérico do ataque visual depende do instante em que **Espaço** é pressionado. Registre a posição e o dano exibidos no **Run I/O** ao repetir esses testes. A demonstração da seção **Vídeo** mostra a interface em funcionamento.
+O dano de um ataque visual depende do instante em que **Espaço** é pressionado. Preencha a última coluna com o que apareceu no Bitmap Display e no **Run I/O** durante os três testes; a seção **Vídeo** contém a demonstração da interface.
 
 ## Vídeo
 
-Link: https://drive.google.com/drive/folders/1z-LnHwbhjQ2uXeo7LseiM8ckT-PyoM1C
+**Duração informada:** 2 min 17 s. Link: https://drive.google.com/drive/folders/1z-LnHwbhjQ2uXeo7LseiM8ckT-PyoM1C
 
 ## Participação dos integrantes
 
@@ -79,7 +77,7 @@ Daniel Cordazzo Correa - Tudo
 
 ## Uso de IA e outras fontes
 
-Usei o codex para me auxiliar na produção do projeto e me explicar como e o motivo de implementar o que estávamos implementando, principalmente na parte visual que eu não sabia como funcionava e como rodar, na minha correção verifiquei como o código funcionava, principalmente os jumps e questionei quando não fazia sentido o que foi feito, também pedi para a IA me ajudar a organizar esse README
+Usei o Codex (OpenAI) para entender a implementação em Assembly MIPS, especialmente a interface visual no Bitmap Display e a entrada pelo teclado MMIO, e para organizar este README. Revisei as sugestões no código, conferindo principalmente os desvios (`jumps`) e questionando trechos cujo funcionamento não fazia sentido. Usei o MARS 4.5 para executar o jogo e conferir seu comportamento visual. O MARS 4.5 foi o simulador utilizado para desenvolver e verificar o projeto.
 
 ## Limitações conhecidas
 
