@@ -2,7 +2,7 @@
 
 ## Apresentação
 
-Jogo de combate de robôs por turnos, escrito inteiramente em Assembly MIPS para o MARS 4.5.
+**Produto:** jogo de combate de robôs por turnos, escrito inteiramente em Assembly MIPS para o MARS 4.5.
 
 **Integrante:** Daniel Cordazzo Correa.
 
@@ -29,8 +29,6 @@ O Bitmap Display é uma ferramenta do MARS, não uma janela gráfica independent
 | Barras | **Espaço** para parar o cursor; na defesa, mire a marca do ataque |
 
 Após um ataque que acertou, o dano fica **pendente** até o turno do alvo. Nesse turno, `4` usa a ação para tentar bloquear com a barra de precisão. Escolher atacar, recarregar ou reparar aplica primeiro o dano integral e depois executa a ação; se o dano for fatal, a partida termina antes da ação. Defender sem ataque pendente é recusado, sem gastar o turno. Em PvP local, os dois jogadores veem a posição do ataque. Sem espaço até o fim da barra, o ataque erra ou a defesa não bloqueia. Os menus visuais esperam uma tecla válida sem encerrar a partida por inatividade.
-
-Para testes no console: `java -jar CAMINHO/Mars4_5.jar nc src/arena.asm pa text`. Escolha `2` na pergunta sobre a barra e digite posições de `0` a `63`, uma resposta por linha. O JAR é apenas o simulador; o jogo executado continua sendo Assembly MIPS.
 
 ## Organização do código e regras
 
@@ -59,28 +57,17 @@ Em [`src/arena.asm`](src/arena.asm), `.data` contém atributos dos dois robôs e
 
 ## Testes
 
-Os testes abaixo foram feitos no console do MARS 4.5. Para repetir, execute o comando abaixo, substituindo `CAMINHO` pela pasta do JAR. Inicie uma nova execução para cada teste e pressione **Enter** após cada resposta.
+Abra `src/arena.asm` no MARS com as configurações de **Como executar**, conecte o Bitmap Display e o Keyboard and Display MMIO Simulator e deixe **Program Arguments** vazio. Depois de clicar em **Assemble** e **Run/Go**, mantenha o foco no teclado do MMIO. Para cada cenário, reinicie o programa com **Run > Reset**.
 
-```sh
-java -jar CAMINHO/Mars4_5.jar nc src/arena.asm pa text
-```
-
-Para os cinco primeiros testes, escolha `1` no menu inicial (dois jogadores) e `2` na pergunta sobre a barra (posição digitada). A posição `32` é o centro da barra. Depois de conferir o resultado, digite `0` no menu de ações para sair.
-
-| Teste | O que digitar após escolher a barra | Resultado observado |
+| Cenário | Ações no teclado MMIO | O que conferir |
 | --- | --- | --- |
-| Defender um ataque | Robô 1 digita `1` (atacar), `1` (núcleo) e `32`. Robô 2 digita `4` (defender) e `32`. | O núcleo do robô 2 fica em 100 até a defesa. O bloqueio de 80% reduz o dano de 30 para 6. O núcleo fica em 94. |
-| Recarregar sob ataque | Repita o ataque ao núcleo com `1`, `1`, `32`. Robô 2 digita `2` (recarregar). | O robô 2 recebe os 30 de dano antes de recarregar. O núcleo fica em 70. |
-| Defender sem ataque pendente | Logo no primeiro turno, digite `4` (defender). | O jogo avisa que não há ataque pendente e pede outra ação para o robô 1. |
-| Digitar um alvo inválido | Robô 1 digita `1` (atacar) e `x` como alvo. Na nova tentativa, digita `2` (bateria) e `32`. Robô 2 digita `2` (recarregar). | O jogo mostra “Escolha inválida” e pede o alvo de novo. Após o dano, a bateria do robô 2 fica em 30/40. |
-| Destruir a bateria | Repita quatro vezes. Robô 1 digita `1`, `2`, `32` para atacar a bateria. Robô 2 digita `2` para recarregar e receber o dano integral. | A bateria fica em 0/40, o máximo de energia cai para 25 e o núcleo fica em 100. |
+| Abertura e menus | Pressione `1` para PvP local. | O Bitmap Display desenha o tabuleiro e o **Run I/O** mostra o estado dos robôs e as opções do turno. |
+| Ataque e barra | Pressione `1` para atacar, `1` para mirar no núcleo e **Espaço** quando o cursor passar perto do centro. | A barra se anima no Bitmap Display; o ataque é registrado e o turno passa ao robô 2. O dano aparece no estado do alvo após a reação dele. |
+| Defesa | Após um ataque que acertou, pressione `4` no turno do robô 2 e **Espaço** para parar a barra de defesa perto da marca do ataque. | O **Run I/O** informa o bloqueio e o dano recebido; o núcleo do robô 2 diminui conforme a precisão da defesa. |
+| Entrada inválida | Em um menu, pressione uma tecla que não seja uma opção exibida. | O jogo continua aguardando uma opção válida, sem trocar de turno. |
+| Partida contra IA | Reinicie, pressione `2`, escolha uma dificuldade de `1` a `3` e realize um ataque. | O tabuleiro e o **Run I/O** mostram a reação da IA e o próximo turno. |
 
-Para testar a IA, escolha `2` no menu inicial, selecione a dificuldade e escolha `2` na pergunta sobre a barra. No primeiro turno, digite `1`, `1`, `32` para atacar o núcleo da IA.
-
-| Dificuldade | Resultado observado no primeiro ataque |
-| --- | --- |
-| `1` (fácil) | A IA escolheu contra-atacar. Antes do contra-ataque, recebeu 30 de dano e ficou com 70 de núcleo. |
-| `3` (difícil) | A IA escolheu defender, bloqueou 60% do dano e ficou com 88 de núcleo. |
+O resultado numérico do ataque visual depende do instante em que **Espaço** é pressionado. Registre a posição e o dano exibidos no **Run I/O** ao repetir esses testes. A demonstração da seção **Vídeo** mostra a interface em funcionamento.
 
 ## Vídeo
 
